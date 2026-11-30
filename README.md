@@ -109,3 +109,29 @@ Za obsługę danych będzie odpowiadał serwer PHP, który będzie komunikował 
 ## Cel końcowy projektu
 
 Stworzenie prostej i bezpiecznej aplikacji internetowej, która usprawni zarządzanie sprzedażą części samochodowych, pozwoli pracownikom szybko rejestrować transakcje, a administratorowi kontrolować wyniki sprzedaży i analizować działalność firmy.
+
+## Aktualny stan wdrożenia
+
+Poniżej uzupełniono pierwotne założenia o funkcje i zabezpieczenia dostępne w bieżącej wersji aplikacji.
+
+### Wdrożone funkcje
+
+- Rejestracja pracownika z walidacją loginu, nazwy wyświetlanej, hasła i jego potwierdzenia.
+- Logowanie, wylogowanie oraz sesja oparta na tokenie JWT.
+- Dodawanie sprzedaży i przeglądanie historii z ograniczeniem widoczności danych według uprawnień.
+- Katalog samochodów i części oraz raporty dla administratora.
+
+### Zabezpieczenia
+
+- ASP.NET Identity przechowuje hasła jako skróty kryptograficzne, nie w postaci jawnej.
+- Endpointy API wymagają uwierzytelnienia; funkcje administracyjne sprawdzają rolę użytkownika.
+- Dane są walidowane zarówno w formularzach, jak i po stronie API.
+- Lokalne hasła i klucz JWT należy ustawiać przez prywatne zmienne środowiskowe lub .NET User Secrets. Nie należy zapisywać ich w plikach śledzonych przez Git.
+
+### Użyte technologie w aktualnej wersji
+
+Frontend jest zbudowany w React i TypeScript z użyciem Vite. Backend to ASP.NET Core 9 Web API z bazą PostgreSQL i Entity Framework Core.
+
+### Repozytorium
+
+Aktualny kod znajduje się w gałęzi `main`: https://github.com/hebdzik47/projekt_sprzeazy_czesci
